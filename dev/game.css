@@ -517,3 +517,30 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 
 .front .launch.multiplayer { margin-top: 12px; color: var(--ink); background: var(--paper); text-decoration: none; box-sizing: border-box; pointer-events: auto; }
 .front .multiplayer:hover { color: var(--teal); }
+
+/* Flying with a friend. */
+.front .launch.friend { margin-top: 12px; color: var(--ink); background: var(--paper); }
+.friend-room { width: min(30em, 100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 1.1em; border: 2px solid var(--ink); border-radius: 6px; color: var(--ink); font: inherit; overflow-y: auto; touch-action: pan-y; }
+.friend-room[open] { display: grid; gap: .8em; }
+.friend-room::backdrop { background: #1c1f27a6; }
+.friend-room header { display: flex; justify-content: space-between; align-items: center; }
+.friend-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.friend-kinds [aria-pressed=true] { background: var(--ink); color: var(--paper); opacity: 1; }
+.friend-join { display: flex; align-items: end; gap: var(--gap); border-top: 2px solid #1c1f2740; padding-top: .8em; }
+.friend-join label { flex: 1; min-width: 0; font-weight: 700; }
+.friend-join input { display: block; width: 100%; min-height: 48px; margin-top: .3em; padding: 0 .6em; font: 700 max(16px, 1.3em) "Martian Mono", monospace; letter-spacing: .12em; color: var(--ink); background: #fffdf4; border: 2px solid var(--ink); border-radius: 8px; user-select: text; -webkit-user-select: text; }
+.friend-code { display: flex; justify-content: space-between; align-items: center; gap: var(--gap); } .friend-code b { font-size: 2em; letter-spacing: .08em; }
+.friend-why { font-weight: 700; } .friend-why:empty { display: none; }
+.friend-chip { position: absolute; left: 50%; top: calc(10px + var(--t)); transform: translateX(-50%); min-height: 44px; padding: 0 1em; font-weight: 700; font-size: max(12px, .9em); white-space: nowrap; color: var(--ink); background: #fffdf4; border: 2px solid var(--ink); border-radius: 999px; }
+.friend-chip::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .6em; border-radius: 50%; background: #b9b3a2; } .friend-chip.on::before { background: #2fa36b; }
+.in-play .friend-chip { left: calc(12px + var(--l)); top: calc(62px + var(--t)); transform: none; min-height: 0; padding: .2em .8em; pointer-events: none; opacity: .92; }
+.watching .hint, .watching .wings { display: none; }
+.in-shop .friend-chip { left: calc((100% - var(--side) + var(--l) - var(--r)) / 2); }
+.boost { position: absolute; right: calc(16px + var(--r)); top: 38%; width: 76px; height: 76px; display: grid; place-content: center; text-align: center; line-height: 1.1; color: var(--ink); background: var(--amber); border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 2px #fffdf4; touch-action: none; }
+.boost b { font-size: 1.6em; } .boost span { font-weight: 700; font-size: 12px; } .boost:active { transform: scale(.94); } .boost.empty { opacity: .5; }
+.friend-tag { position: absolute; left: 0; top: 0; padding: .1em .5em; font-weight: 700; font-size: max(12px, .9em); white-space: nowrap; color: #fffdf4; background: #1f5f9ecc; border-radius: 4px; will-change: transform; }
+.in-shop .friend-tag, body:not(.in-play) .boost, .boost[hidden], .friend-chip[hidden], .friend-tag[hidden] { display: none; }
+.with-friend :is(.route-tabs button, .ticks button) { pointer-events: none; opacity: .5; }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .in-shop .friend-chip { top: calc(64px + var(--t)); min-height: 34px; } }
+@media (max-aspect-ratio: 1/1) { .in-shop .friend-chip { left: 50%; top: calc(62px + var(--t)); } .in-shop.with-friend .who { top: calc(114px + var(--t)); } }
+.with-friend .end [data-do=next] { display: none; }
