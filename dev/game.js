@@ -687,7 +687,6 @@ var<${s}> ${e} : ${r};`}},jn=new Pl,tT=new Wc,q8=new Map([[Int8Array,["sint8","s
       <div class="front-secondary">
         <button class="btn" data-do="workshop">${Lo("tools")}<span>Workshop</span></button>
         <button class="btn" data-do="friend"><span>With a friend</span></button>
-        ${nO?'<a class="btn" href="./long-wing.html"><span>PvP</span></a>':""}
       </div>
       <div class="front-links"><button data-do="lesson:start">${Lo("learn")}Tutorial</button><button data-do="menu:1">${Lo("gear")}Settings</button></div>
       <div class="postline">${Mn[n].levels.map(a=>`<i class="${a<t?"sent":""}"></i>`).join("")}<span>${t}/${e} complete</span></div>
