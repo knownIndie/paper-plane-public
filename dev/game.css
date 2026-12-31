@@ -603,3 +603,6 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 .folds .lv { height:10px; } .folds .lv i { width:9px; height:9px; border:1px solid var(--type, var(--ink)); border-radius:2px; }
 .folds .lv i.on { background:var(--type, var(--ink)); } .folds .lv i.next { border-style:dashed; }
 .shop .tap-part { font-size:12px; }
+.apart { margin:0; padding:8px 10px; border:1.5px solid var(--type, var(--ink)); border-radius:8px; font-size:13px; line-height:1.35; }
+.shop .folds { flex-wrap:wrap; overflow:visible; } [data-theme] .shop .folds + .note { flex-wrap:wrap; } [data-theme] .shop .folds + .note p { flex:1 1 170px; } .folds + .note .earn { flex:0 1 auto; }
+.shop > .go { position:sticky; bottom:0; flex:none; z-index:2; }
