@@ -591,3 +591,15 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .in-shop .friend-chip { top: calc(64px + var(--t)); min-height: 34px; } }
 @media (max-aspect-ratio: 1/1) { .in-shop .friend-chip { left: 50%; top: calc(62px + var(--t)); } .in-shop.with-friend .who { top: calc(114px + var(--t)); } }
 .with-friend .end [data-do=next] { display: none; }
+
+/* The next plane and the folds. */
+.build { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding-top:.6em; border-top:1px dashed var(--rule, #779082); }
+.build p { flex:1 1 180px; margin:0; line-height:1.35; font-size:13px; }
+.build b { font-size:13px; } .build small { display:block; font-size:12px; line-height:1.35; } .build small b { font-size:12px; }
+.build.ask { border:1.5px solid var(--type, var(--ink)); border-radius:8px; padding:10px; }
+.build .act { display:flex; gap:8px; flex:1 1 100%; } .build .act > * { flex:1; }
+.build .earn[disabled] { opacity:.6; }
+.folds .swatch { min-height:40px; padding:3px 10px; gap:7px; } .folds .swatch.sel { outline:2px solid var(--type, var(--ink)); outline-offset:-3px; }
+.folds .lv { height:10px; } .folds .lv i { width:9px; height:9px; border:1px solid var(--type, var(--ink)); border-radius:2px; }
+.folds .lv i.on { background:var(--type, var(--ink)); } .folds .lv i.next { border-style:dashed; }
+.shop .tap-part { font-size:12px; }
