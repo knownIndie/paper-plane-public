@@ -602,6 +602,8 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 .shop .tap-part { font-size:12px; }
 .apart { margin:0; padding:8px 10px; border:1.5px solid var(--type, var(--ink)); border-radius:8px; font-size:13px; line-height:1.35; }
 .shop .folds { flex-wrap:wrap; overflow:visible; } [data-theme] .shop .folds + .note { flex-wrap:wrap; } [data-theme] .shop .folds + .note p { flex:1 1 170px; } .folds + .note .earn { flex:0 1 auto; }
+/* The Fly button lies over the parts, and stays under the home page. */
+.shop { isolation:isolate; }
 .shop > .go { position:sticky; bottom:0; flex:none; z-index:2; }
 .build, .folds + .note { scroll-margin-bottom:76px; }
 @media (min-aspect-ratio: 1/1) { .shop .folds > span { display:none; } .folds .swatch { padding:3px 8px; gap:5px; } }
