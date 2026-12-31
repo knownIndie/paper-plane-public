@@ -429,9 +429,6 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 .skins::-webkit-scrollbar { display:none; }
 .skins > span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:.7; flex:none; min-width:38px; margin-right:2px; }
 .shop .earn.buy-now::after { display:none; }
-.deltas { display:flex; flex-wrap:wrap; gap:4px; margin:3px 0; }
-.deltas i { font-style:normal; font-size:11px; font-weight:700; color:#136846; background:#13684618; padding:2px 6px; border-radius:4px; white-space:nowrap; }
-[data-theme=stargazer] .deltas i { color:#8ef0b8; background:#8ef0b822; }
 .swatch { display:flex; align-items:center; gap:5px; min-height:34px; padding:3px 8px 3px 5px; border:1px solid var(--rule); border-radius:999px; font-size:11px; font-weight:700; flex:none; background:transparent; color:var(--type); }
 .swatch i { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--type); flex:none; }
 .swatch.on { background:var(--wash); border-color:var(--type); }
@@ -557,7 +554,7 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 /* The name of the plane moves over, beside the slip. */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { .learning.in-shop .who { left: calc(min(380px, 100% - var(--side) - 24px) + 22px + var(--l)); } }
 .learning.in-shop:not([data-lesson=done]) .shop .go { opacity: .35; }
-[data-lesson=buy] .shop .slot[data-do$=":wing"], [data-lesson=planes] .who .arrow:not(:disabled), [data-lesson=pause] .pause { animation: here 1s ease-in-out infinite; }
+[data-lesson=buy] .shop .slot[data-do$=":wing"]:not(.sel), [data-lesson=buy] .shop:has(.slot.sel[data-do$=":wing"]) .part .buy-now, [data-lesson=planes] .who .arrow:not(:disabled), [data-lesson=pause] .pause { animation: here 1s ease-in-out infinite; }
 @keyframes here { 50% { box-shadow: 0 0 0 5px var(--amber); } }
 .fold-jump { position: fixed; inset: 0; background: #fbf6e6; animation: fold-jump .5s ease-out both; }
 @keyframes fold-jump { from { opacity: 1; } to { opacity: 0; } }
@@ -591,3 +588,32 @@ p.speedy { font-size: max(12px, 0.85em); opacity: 0.8; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .in-shop .friend-chip { top: calc(64px + var(--t)); min-height: 34px; } }
 @media (max-aspect-ratio: 1/1) { .in-shop .friend-chip { left: 50%; top: calc(62px + var(--t)); } .in-shop.with-friend .who { top: calc(114px + var(--t)); } }
 .with-friend .end [data-do=next] { display: none; }
+
+/* The next plane and the folds. */
+.build { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding-top:.6em; border-top:1px dashed var(--rule, #779082); }
+.build p { flex:1 1 180px; margin:0; line-height:1.35; font-size:13px; }
+.build b { font-size:13px; } .build small { display:block; font-size:12px; line-height:1.35; } .build small b { font-size:12px; }
+.build.ask { border:1.5px solid var(--type, var(--ink)); border-radius:8px; padding:10px; }
+.build .act { display:flex; gap:8px; flex:1 1 100%; } .build .act > * { flex:1; }
+.build .earn[disabled] { opacity:.6; }
+.folds .swatch { min-height:40px; padding:3px 10px; gap:7px; } .folds .swatch.sel { outline:2px solid var(--type, var(--ink)); outline-offset:-3px; }
+.folds .lv { height:10px; } .folds .lv i { width:9px; height:9px; border:1px solid var(--type, var(--ink)); border-radius:2px; }
+.folds .lv i.on { background:var(--type, var(--ink)); } .folds .lv i.next { border-style:dashed; }
+.shop .tap-part { font-size:12px; }
+.apart { margin:0; padding:8px 10px; border:1.5px solid var(--type, var(--ink)); border-radius:8px; font-size:13px; line-height:1.35; }
+.shop .folds { flex-wrap:wrap; overflow:visible; } [data-theme] .shop .folds + .note { flex-wrap:wrap; } [data-theme] .shop .folds + .note p { flex:1 1 170px; } .folds + .note .earn { flex:0 1 auto; }
+.shop > .go { position:sticky; bottom:0; flex:none; z-index:2; }
+.build, .folds + .note { scroll-margin-bottom:76px; }
+@media (min-aspect-ratio: 1/1) { .shop .folds > span { display:none; } .folds .swatch { padding:3px 8px; gap:5px; } }
+
+/* The open part: what the next step changes, and its Upgrade button. */
+[data-theme] .shop .earn.capped { background:transparent; color:var(--type); border:1px dashed var(--rule); }
+[data-theme] .shop .note.part { flex-wrap:wrap; align-items:stretch; gap:6px 10px; min-height:0; scroll-margin-bottom:76px; }
+.shop .part p { flex:1 1 100%; } .shop .part p em { margin-top:2px; }
+.nowthen { flex:1 1 210px; border-collapse:collapse; font-size:13px; line-height:1.3; color:var(--type); }
+.nowthen thead { font-size:11px; font-weight:700; opacity:.75; } .nowthen th { text-align:left; font-weight:500; padding:2px 6px 2px 0; }
+.nowthen td { text-align:right; padding:2px 0 2px 8px; white-space:nowrap; } .nowthen b { color:#136846; } .nowthen .worse b { color:#a33520; }
+[data-theme=stargazer] .nowthen b { color:#8ef0b8; } [data-theme=stargazer] .nowthen .worse b { color:#ffb3a0; }
+.shop .deal { display:flex; flex:1 1 150px; flex-wrap:wrap; gap:6px; align-items:stretch; } .shop .deal .earn { flex:1 1 150px; } .shop .deal .btn { flex:1 1 60px; } .shop .deal .less { flex:0 0 48px; }
+.shop .deal .earn[disabled]:not(.capped) { background:transparent; color:var(--type); border:1px dashed var(--rule); }
+.deal kbd { margin-left:4px; }
